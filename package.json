@@ -1,0 +1,9 @@
+{
+  "name": "firoz-mobile-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firoz Mobile Shop ecommerce store",
+  "main": "app.js",
+  "scripts": { "start": "node app.js", "dev": "node --watch app.js" },
+  "dependencies": { "dotenv": "^16.4.5", "express": "^4.21.1", "mongodb": "^6.9.0" }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Firoz Mobile Shop - premium smartphones, honest prices.">
+  <title>Firoz Mobile Shop | Find your next phone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">F</span><span>FIROZ<br><small>MOBILE SHOP</small></span></a>
+    <nav><a href="#shop">Shop</a><a href="#why-us">Why Firoz</a><a href="#manage">Manage</a></nav>
+    <button class="cart-button" id="cart-button" aria-label="Open shopping cart">Cart <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">SMARTER CHOICES. BETTER PHONES.</p><h1>Your next phone<br><em>starts here.</em></h1><p class="hero-text">Handpicked devices, clear prices, and the kind of help you can trust. Welcome to mobile shopping without the guesswork.</p><a class="primary-button" href="#shop">Explore phones <span>↗</span></a></div>
+      <div class="hero-device"><div class="device-glow"></div><div class="phone"><div class="phone-camera"></div><div class="phone-screen"><span>09:41</span><strong>F</strong><small>Made for more.</small></div></div><div class="hero-sticker">NEW<br><b>ARRIVALS</b></div></div>
+    </section>
+
+    <section id="shop" class="shop-section"><div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Find your fit.</h2></div><p class="muted" id="result-count">Loading phones...</p></div>
+      <div class="shop-tools"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search phones or brands"></label><div class="filter-list" id="brand-filters"><button class="filter active" data-brand="">All phones</button></div></div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section id="why-us" class="values"><div><p class="eyebrow">THE FIROZ PROMISE</p><h2>Good tech should<br>feel <em>simple.</em></h2></div><div class="value-list"><article><b>01</b><h3>Fair prices</h3><p>No mystery markups. Just honest value on every device.</p></article><article><b>02</b><h3>Real support</h3><p>People who know phones and actually want to help.</p></article><article><b>03</b><h3>Ready to go</h3><p>Every device checked, packed, and ready for your world.</p></article></div></section>
+
+    <section id="manage" class="manage-section"><div class="section-heading"><div><p class="eyebrow">STORE CONTROL</p><h2>Manage products.</h2></div><button class="secondary-button" id="add-product-button">＋ Add product</button></div><p class="muted">Create, update, or remove inventory. Changes are saved through the Express API.</p><div class="manage-table" id="manage-table"></div></section>
+  </main>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true"><div class="drawer-head"><h2>Your cart</h2><button class="icon-button" id="close-cart" aria-label="Close cart">×</button></div><div id="cart-items" class="cart-items"></div><div class="cart-footer"><div><span>Subtotal</span><strong id="cart-total">$0.00</strong></div><button class="primary-button full" id="checkout-button">Checkout <span>→</span></button></div></aside><div class="overlay" id="overlay"></div>
+
+  <dialog id="checkout-dialog"><form method="dialog" id="checkout-form"><div class="dialog-head"><div><p class="eyebrow">ALMOST THERE</p><h2>Complete your order</h2></div><button class="icon-button" id="close-checkout-dialog" type="button" aria-label="Close checkout">×</button></div><div class="form-grid"><label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label class="wide">Delivery address<textarea name="address" rows="3" required></textarea></label></div><div class="checkout-summary"><span>You'll pay</span><strong id="checkout-total">$0.00</strong></div><div class="form-actions"><button class="secondary-button" id="back-checkout" type="button">← Back</button><button class="secondary-button" id="cancel-checkout" type="button">Cancel</button><button class="primary-button" type="submit">Place order <span>→</span></button></div></form></dialog>
+  <dialog id="product-dialog"><form method="dialog" id="product-form"><div class="dialog-head"><div><p class="eyebrow">INVENTORY</p><h2 id="product-dialog-title">Add product</h2></div><button class="icon-button" id="close-product-dialog" type="button" aria-label="Close product form">×</button></div><input type="hidden" name="id"><div class="form-grid"><label>Product name<input name="name" required></label><label>Brand<input name="brand" required></label><label>Price (USD)<input name="price" type="number" min="1" required></label><label>Old price<input name="oldPrice" type="number" min="1"></label><label>Stock<input name="stock" type="number" min="0" required></label><label>Image URL<input name="image" type="url" required></label><label class="wide">Description<textarea name="description" rows="3"></textarea></label></div><div class="form-actions"><button class="secondary-button" id="back-product-dialog" type="button">← Back</button><button class="secondary-button" id="cancel-product-dialog" type="button">Cancel</button><button class="primary-button" type="submit">Save product <span>→</span></button></div></form></dialog>
+  <div class="toast" id="toast"></div><script src="/app.js"></script>
+</body>
+</html>
